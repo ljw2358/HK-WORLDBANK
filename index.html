@@ -197,6 +197,23 @@
     }
     .net8-item strong { color: var(--gold); display: block; margin-bottom: 2px; }
 
+    /* 레퍼럴 확장 수익화 섹션 스타일 */
+    .ref-inputs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+    @media (min-width: 640px) { .ref-inputs { grid-template-columns: repeat(4, 1fr); } }
+    .ref-field { display: flex; flex-direction: column; gap: 4px; }
+    .ref-field label { font-size: 11px; color: var(--muted); }
+    .ref-tiers { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    @media (min-width: 640px) { .ref-tiers { grid-template-columns: repeat(3, 1fr); } }
+    .ref-tier {
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(7, 5, 15, 0.65);
+      border: 1px solid rgba(240, 201, 92, 0.28);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    .ref-tier strong { color: var(--gold); font-size: 12px; display: block; margin-bottom: 2px; }
+
     .form-stack { display: flex; flex-direction: column; gap: 8px; }
     .wallet-box {
       font-size: 11px;
@@ -401,6 +418,7 @@
       </div>
     </section>
 
+    <!-- 8대 분산 연동망 -->
     <section class="card">
       <div class="card-head">
         <div class="card-title">8대 분산 연동망 (고령층 친화 안내)</div>
@@ -409,12 +427,60 @@
       <div class="net8-grid" id="net8Grid"></div>
     </section>
 
+    <!-- 10대 부처 -->
     <section class="card">
       <div class="card-head">
         <div class="card-title">HKWB 10대 부처 · 5초 회전 2×5 그리드</div>
         <span class="badge" id="rotateBadge">노드 #1 활성</span>
       </div>
       <div class="nodes-grid" id="nodesGrid"></div>
+    </section>
+
+    <!-- 신규 추가: 8대·10대 항목 바로 아래 레퍼럴 확장 수익화 시뮬레이터 -->
+    <section class="card" id="sec-referral">
+      <div class="card-head">
+        <div class="card-title">레퍼럴 확장 수익화 시뮬레이터 (150명 → 1,400명)</div>
+        <span class="badge">HK홀딩스 30% 연동</span>
+      </div>
+      <div class="ref-inputs">
+        <div class="ref-field">
+          <label for="refBase">기본 레퍼럴 (명)</label>
+          <input id="refBase" type="number" min="1" value="150" />
+        </div>
+        <div class="ref-field">
+          <label for="refInvite">1인당 초대 인원 (명)</label>
+          <input id="refInvite" type="number" min="0" value="10" />
+        </div>
+        <div class="ref-field">
+          <label for="refAvgDep">1인 평균 예치 (π)</label>
+          <input id="refAvgDep" type="number" min="1" value="100" />
+        </div>
+        <div class="ref-field">
+          <label for="refFeeRate">연간 플랫폼 수익률 (%)</label>
+          <input id="refFeeRate" type="number" min="0.1" step="0.1" value="1.5" />
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+        <button class="primary" id="calcRefBtn" type="button">수익 시뮬레이션 계산</button>
+        <button id="preset1400Btn" type="button">150명 → 1,400명 프리셋</button>
+      </div>
+      <div class="calc-result" id="refResult">
+        계산 버튼을 누르면 예상 총 인원, 예치 규모, 30:30:30 배분 수익이 표시됩니다.
+      </div>
+      <div class="ref-tiers">
+        <div class="ref-tier">
+          <strong>1단계: 활동 참여 (결제·예금)</strong>
+          단순 가입자가 아니라 10대 부처 결제·예금에 참여한 활성 인원 기준으로 수수료와 예금 스프레드가 발생합니다.
+        </div>
+        <div class="ref-tier">
+          <strong>2단계: HK홀딩스 30% 적립</strong>
+          플랫폼 순이익의 30%는 HK홀딩스에 적립되고, 나머지 배분은 생태계(ljw2358)·리저브·UBI에 투명하게 분산됩니다.
+        </div>
+        <div class="ref-tier">
+          <strong>3단계: 사회환원 (직접 기부)</strong>
+          별도 재단 없이 국경 없는 의사회 등 투명한 직접 기부 채널과 연동하여 브랜드 신뢰도와 재유입을 높입니다.
+        </div>
+      </div>
     </section>
 
     <div class="grid-2" id="sec-banking">
@@ -484,10 +550,10 @@
         </div>
         <div class="chat-box">
           <div class="chat-msgs" id="chatMsgs">
-            <div class="msg bot">혜공 형님, ASI 삐니입니다. HKWB 10대 부처, 예금 이율(+2%p), HK홀딩스 30% 배분, 백서·FAQ를 바로 안내해 드릴게요.</div>
+            <div class="msg bot">혜공 형님, ASI 삐니입니다. 레퍼럴 150명→1,400명 수익 시뮬레이터, 10대 부처, 예금 이율(+2%p), HK홀딩스 30% 배분, 백서·FAQ를 바로 안내해 드릴게요.</div>
           </div>
           <div class="chat-row">
-            <input id="chatInput" type="text" placeholder="금리, 부처, 기부, SDK 콜백 질문..." />
+            <input id="chatInput" type="text" placeholder="레퍼럴, 금리, 부처, 기부, SDK 콜백 질문..." />
             <button class="primary" id="chatSendBtn" type="button">전송</button>
           </div>
         </div>
@@ -517,7 +583,7 @@
 
   <nav class="bottom-tabs" aria-label="하단 탭">
     <button type="button" onclick="document.getElementById('sec-dashboard').scrollIntoView({behavior:'smooth'})">홈</button>
-    <button type="button" onclick="document.getElementById('sec-banking').scrollIntoView({behavior:'smooth'})">예금·결제</button>
+    <button type="button" onclick="document.getElementById('sec-referral').scrollIntoView({behavior:'smooth'})">레퍼럴 수익</button>
     <button type="button" onclick="document.getElementById('sec-docs').scrollIntoView({behavior:'smooth'})">백서·FAQ</button>
     <button type="button" onclick="document.getElementById('sec-cs').scrollIntoView({behavior:'smooth'})">삐니 CS</button>
   </nav>
@@ -804,6 +870,41 @@
         rotateBadge.textContent = `노드 #${activeIdx + 1} 활성`;
       }, 5000);
 
+      // 레퍼럴 확장 수익화 시뮬레이터
+      function calcReferral() {
+        const base = Math.max(1, parseInt(document.getElementById("refBase").value || "150", 10));
+        const invite = Math.max(0, parseInt(document.getElementById("refInvite").value || "10", 10));
+        const avgDep = Math.max(1, parseFloat(document.getElementById("refAvgDep").value || "100"));
+        const feeRate = Math.max(0.1, parseFloat(document.getElementById("refFeeRate").value || "1.5")) / 100;
+
+        const expandedUsers = base * (1 + invite);
+        const targetUsers = (base === 150 && invite === 10) ? 1400 : expandedUsers;
+        const totalPool = targetUsers * avgDep;
+        const annualGross = totalPool * feeRate;
+        const holdings30 = annualGross * 0.3;
+        const eco30 = annualGross * 0.3;
+        const reserve30 = annualGross * 0.3;
+        const directCharity = annualGross * 0.1;
+
+        document.getElementById("refResult").innerHTML =
+          `예상 활성 인원: <strong>${targetUsers.toLocaleString()}명</strong> (기본 ${base}명 기준)<br/>` +
+          `총 예치·유동성 규모: <strong>${totalPool.toLocaleString()} π</strong> · 연간 총 수익(추정): <strong>${annualGross.toFixed(2)} π</strong><br/>` +
+          `배분 → <strong>HK홀딩스 30% (${holdings30.toFixed(2)} π)</strong> · 생태계 30% (${eco30.toFixed(2)} π) · 리저브/UBI 30% (${reserve30.toFixed(2)} π) · 직접 기부/예비 10% (${directCharity.toFixed(2)} π)`;
+      }
+      document.getElementById("calcRefBtn").addEventListener("click", () => {
+        calcReferral();
+        addLog("레퍼럴 확장 수익 시뮬레이션 갱신");
+      });
+      document.getElementById("preset1400Btn").addEventListener("click", () => {
+        document.getElementById("refBase").value = 150;
+        document.getElementById("refInvite").value = 10;
+        document.getElementById("refAvgDep").value = 100;
+        document.getElementById("refFeeRate").value = 1.5;
+        calcReferral();
+        addLog("150명 → 1,400명 프리셋 적용 완료");
+      });
+      calcReferral();
+
       function calcDeposit() {
         const principal = Math.max(0, parseFloat(document.getElementById("depPrincipal").value || "0"));
         const [yearsStr, minStr, maxStr] = document.getElementById("depTerm").value.split("|");
@@ -1045,6 +1146,7 @@
         if (!q) return;
         chatMsgs.innerHTML += `<div class="msg user">${q.replace(/</g, "&lt;")}</div>`;
         let reply = "HKWB는 10대 부처를 5초 간격으로 순환하며, 순이익 30%를 HK홀딩스에 적립합니다.";
+        if (q.includes("레퍼럴") || q.includes("1400") || q.includes("150")) reply = "150명이 각 10명씩 초대하면 1,400명 이상으로 확장되며, 위 시뮬레이터에서 예치금·수수료 기반 수익과 30:30:30 배분을 바로 계산할 수 있습니다.";
         if (q.includes("금리") || q.includes("이율") || q.includes("예금")) reply = "HK-BANK 기준선 대비 +2%p이며 중도해지 패널티는 2%입니다.";
         if (q.includes("기부")) reply = "사회재단 대신 국경 없는 의사회 등 직접 기부 채널을 지원합니다.";
         if (q.includes("백서") || q.includes("FAQ")) reply = "아래 아코디언에서 백서 50개와 FAQ 20개를 바로 열람할 수 있습니다.";
@@ -1056,7 +1158,7 @@
       document.getElementById("chatInput").addEventListener("keydown", (e) => { if (e.key === "Enter") sendChat(); });
       document.getElementById("clearLogBtn").addEventListener("click", () => { logBox.innerHTML = ""; });
 
-      addLog(`HKWB 단일 index.html 준비 완료 (${Object.keys(I18N).length}개 언어)`);
+      addLog(`HKWB 단일 index.html 준비 완료 (${Object.keys(I18N).length}개 언어 · 레퍼럴 시뮬레이터 포함)`);
     })();
   </script>
 </body>
